@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #24151b;
+  --color-surface: #332029;
+  --color-surface-2: #422936;
+  --color-border: #604250;
+  --color-primary: #dfb989;
+  --color-primary-hover: #f1d2a8;
+  --color-on-primary: #24151b;
+  --color-text: #fbf1ea;
+  --color-muted: #e3cfc8;
+  --color-subtle: #c3a8a3;
+  --color-danger: #ef6b5b;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-brush: Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-md: 6px;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--color-background); /* o "repuxo" do iPhone mostra a mesma cor do site */
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* grão leve sobre todo o site */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    background-image: url("/textures/grain.webp");
+    opacity: 0.08; /* sem mix-blend-mode: rolagem mais leve no celular */
+  }
+
+  /* Título auxiliar em caixa alta com sublinhado em âmbar. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .eyebrow-underline {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.55rem;
+  }
+  .eyebrow-underline::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 38%;
+    height: 2px;
+    border-radius: 2px;
+    transform: translateX(-50%);
+    background: var(--color-primary);
+  }
+  .eyebrow-underline.left::after {
+    left: 0;
+    transform: none;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+  }
+
+  /* pincelada amarela atrás de uma palavra */
+  .brush-mark {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    padding: 0.06em 0.14em 0;
+    white-space: nowrap;
+  }
+  .brush-mark::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: -0.06em;
+    right: -0.1em;
+    top: 51%;
+    height: 0.94em;
+    transform: translateY(-50%) rotate(-1.2deg);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 40' preserveAspectRatio='none'%3E%3Cpath d='M3 6 L22 3 L48 5 L80 2 L118 4 L160 1 L204 4 L240 2 L276 4 L298 3 L296 12 L299 22 L295 31 L297 37 L262 38 L226 36 L188 39 L146 37 L104 39 L66 37 L30 39 L2 36 L5 27 L1 17 Z' fill='%23EBC404'/%3E%3Cpath d='M290 9 L300 8 M286 33 L300 35 M0 12 L8 11 M2 31 L10 33' stroke='%23EBC404' stroke-width='2'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0 1.4rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s, opacity 0.15s;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+  }
+  .btn-ghost {
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 16px; /* evita zoom no iOS */
+    transition: border-color 0.15s;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+  .input::placeholder {
+    color: var(--color-subtle);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* na página de produto, a barra fixa do WhatsApp cobre o fim do rodapé no mobile */
+@media (max-width: 767px) {
+  body:has(.product-sticky) footer {
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* ---------- motion ---------- */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 28s) linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-reverse .marquee-track { animation-direction: reverse; }
+
+/* ícones animados da faixa de confiança (só animam quando entram na tela) */
+@keyframes truck-drive { 0%,100% { transform: translateX(-2px); } 50% { transform: translateX(3px); } }
+@keyframes speed-line { 0% { stroke-dashoffset: 10; opacity: 0; } 30% { opacity: 1; } 100% { stroke-dashoffset: -10; opacity: 0; } }
+@keyframes lock-snap { 0%,60%,100% { transform: translateY(0); } 70% { transform: translateY(-3px); } 85% { transform: translateY(0.5px); } }
+@keyframes shirt-sway { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes check-draw { 0% { stroke-dashoffset: 16; } 40%,100% { stroke-dashoffset: 0; } }
+@keyframes badge-spin { to { transform: rotate(360deg); } }
+@keyframes wheel-spin { to { transform: rotate(360deg); } }
+
+.trust-icon { transform-box: fill-box; transform-origin: center; }
+[data-inview="true"] .anim-truck { animation: truck-drive 1.2s ease-in-out infinite; }
+[data-inview="true"] .anim-speed { stroke-dasharray: 4 6; animation: speed-line 0.9s linear infinite; }
+[data-inview="true"] .anim-speed:nth-child(2) { animation-delay: 0.3s; }
+[data-inview="true"] .anim-speed:nth-child(3) { animation-delay: 0.6s; }
+[data-inview="true"] .anim-wheel { transform-box: fill-box; transform-origin: center; animation: wheel-spin 0.8s linear infinite; }
+[data-inview="true"] .anim-lock { transform-box: fill-box; transform-origin: center; animation: lock-snap 2.4s ease-in-out infinite; }
+[data-inview="true"] .anim-shirt { transform-box: fill-box; transform-origin: 50% 10%; animation: shirt-sway 2.6s ease-in-out infinite; }
+[data-inview="true"] .anim-check { stroke-dasharray: 16; animation: check-draw 2.4s ease-out infinite; }
+[data-inview="true"] .anim-badge { transform-box: fill-box; transform-origin: center; animation: badge-spin 14s linear infinite; }
+
+/* fita de obra: listras diagonais */
+.tape-stripes {
+  background-image: repeating-linear-gradient(-45deg, var(--color-primary) 0 14px, var(--color-background) 14px 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* ---------- animações sem JS (substituem a lib motion) ---------- */
+@keyframes letter-in {
+  from { opacity: 0; transform: translateY(0.6em) rotate(-6deg); }
+  to { opacity: 1; transform: none; }
+}
+.letter-in { display: inline-block; animation: letter-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+
+@keyframes progress-fill { from { width: 0; } to { width: 100%; } }
+.progress-fill { animation: progress-fill linear forwards; }
+.progress-paused { animation-play-state: paused; }
+
+/* revelação ao rolar: o JS só adiciona a classe quando entra na tela */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* slide da marca: entra quando fica ativo */
+.slide-in-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.slide-pop { opacity: 0; transform: scale(0.92) rotate(-3deg); transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+[data-active="true"] .slide-in-left, [data-active="true"] .slide-pop { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-in { animation: none; }
+  .reveal, .slide-in-left, .slide-pop { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- estrela a giz ---------- */
+@keyframes chalk-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.chalk-draw { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; animation: chalk-draw cubic-bezier(0.45, 0, 0.55, 1) both; }
+@keyframes chalk-fade { from { opacity: 0; } to { opacity: 1; } }
+.chalk-fade { opacity: 0; animation: chalk-fade 1s ease-out both; }
+@keyframes chalk-stick-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes chalk-stick-out { to { opacity: 0; } }
+.chalk-stick { opacity: 0; animation: chalk-stick-in 0.25s 0.1s ease-out forwards, chalk-stick-out 0.6s var(--chalk-end, 4s) ease-in forwards; }
+@keyframes chalk-lift { to { transform: translate(5px, -7px) rotate(8deg); } }
+.chalk-stick-body { animation: chalk-lift 0.6s var(--chalk-end, 4s) ease-in forwards; transform-box: fill-box; transform-origin: center; }
+@keyframes chalk-dust { 0% { transform: translate(0, 0); opacity: 0.9; } 100% { transform: translate(-1.5px, 6px); opacity: 0; } }
+.chalk-dust { animation: chalk-dust 0.7s ease-in infinite; transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce) {
+  .chalk-draw { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .chalk-fade { animation: none; opacity: 1; }
+  .chalk-stick { display: none; }
+}

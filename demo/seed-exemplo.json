@@ -1,0 +1,181 @@
+{
+  "categories": [
+    {
+      "name": "Árabes",
+      "slug": "arabes",
+      "position": 1
+    },
+    {
+      "name": "Importados",
+      "slug": "importados",
+      "position": 2
+    },
+    {
+      "name": "Femininos",
+      "slug": "femininos",
+      "position": 3
+    },
+    {
+      "name": "Masculinos",
+      "slug": "masculinos",
+      "position": 4
+    },
+    {
+      "name": "Unissex",
+      "slug": "unissex",
+      "position": 5
+    }
+  ],
+  "products": [
+    {
+      "name": "Rosa de Seda",
+      "slug": "demo-me-rosa-de-seda",
+      "description": "Produto ilustrativo para demonstração da loja.\nNotas olfativas: Rosa, jasmim e almíscar branco.",
+      "brand": null,
+      "category": "femininos",
+      "price": 189.9,
+      "promo_price": null,
+      "is_active": true,
+      "is_featured": true,
+      "in_combo": false,
+      "images": [
+        {
+          "url": "/perfumes/rosa.webp",
+          "color": null,
+          "credit": {
+            "author": "Imagem gerada para o projeto",
+            "source": "Ilustrativa"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "color": "Eau de Parfum",
+          "size": "100 ml",
+          "available": true,
+          "stock": 7
+        }
+      ]
+    },
+    {
+      "name": "Oud Noturno",
+      "slug": "demo-me-oud-noturno",
+      "description": "Produto ilustrativo para demonstração da loja.\nNotas olfativas: Oud, âmbar e especiarias.",
+      "brand": null,
+      "category": "arabes",
+      "price": 249.9,
+      "promo_price": null,
+      "is_active": true,
+      "is_featured": true,
+      "in_combo": false,
+      "images": [
+        {
+          "url": "/perfumes/oud.webp",
+          "color": null,
+          "credit": {
+            "author": "Imagem gerada para o projeto",
+            "source": "Ilustrativa"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "color": "Eau de Parfum",
+          "size": "100 ml",
+          "available": true,
+          "stock": 5
+        }
+      ]
+    },
+    {
+      "name": "Cedro Solar",
+      "slug": "demo-me-cedro-solar",
+      "description": "Produto ilustrativo para demonstração da loja.\nNotas olfativas: Bergamota, cedro e vetiver.",
+      "brand": null,
+      "category": "importados",
+      "price": 159.9,
+      "promo_price": null,
+      "is_active": true,
+      "is_featured": true,
+      "in_combo": false,
+      "images": [
+        {
+          "url": "/perfumes/cedro.webp",
+          "color": null,
+          "credit": {
+            "author": "Imagem gerada para o projeto",
+            "source": "Ilustrativa"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "color": "Eau de Parfum",
+          "size": "100 ml",
+          "available": true,
+          "stock": 10
+        }
+      ]
+    },
+    {
+      "name": "Âmbar Dourado",
+      "slug": "demo-me-ambar-dourado",
+      "description": "Produto ilustrativo para demonstração da loja.\nNotas olfativas: Âmbar, baunilha e resinas.",
+      "brand": null,
+      "category": "unissex",
+      "price": 219.9,
+      "promo_price": null,
+      "is_active": true,
+      "is_featured": true,
+      "in_combo": false,
+      "images": [
+        {
+          "url": "/perfumes/cedro.webp",
+          "color": null,
+          "credit": {
+            "author": "Imagem gerada para o projeto",
+            "source": "Ilustrativa"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "color": "Eau de Parfum",
+          "size": "80 ml",
+          "available": true,
+          "stock": 4
+        }
+      ]
+    },
+    {
+      "name": "Bosque Intenso",
+      "slug": "demo-me-bosque-intenso",
+      "description": "Produto ilustrativo para demonstração da loja.\nNotas olfativas: Vetiver, pimenta-preta e cedro.",
+      "brand": null,
+      "category": "masculinos",
+      "price": 179.9,
+      "promo_price": null,
+      "is_active": true,
+      "is_featured": false,
+      "in_combo": false,
+      "images": [
+        {
+          "url": "/perfumes/oud.webp",
+          "color": null,
+          "credit": {
+            "author": "Imagem gerada para o projeto",
+            "source": "Ilustrativa"
+          }
+        }
+      ],
+      "variants": [
+        {
+          "color": "Eau de Parfum",
+          "size": "90 ml",
+          "available": false,
+          "stock": 0
+        }
+      ]
+    }
+  ]
+}
